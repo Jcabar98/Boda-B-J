@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Confirmación de Asistencia – Boda</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1rem;
+    }
+    .container {
+      background: white;
+      padding: 2rem 2.5rem;
+      border-radius: 10px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+      font-size: 1.9rem;
+      color: #b54f8b;
+    }
+    label {
+      margin-top: 1rem;
+      display: block;
+      font-weight: bold;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.3rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 0.95rem;
+    }
+    button {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 0.8rem;
+      background: #b54f8b;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #9c3f74;
+    }
+    .thanks {
+      display: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <form id="rsvpForm">
+    <h1>Confirmación de Asistencia 💍</h1>
+
+    <label>Nombre y apellidos (familia)</label>
+    <input type="text" required>
+
+    <label>¿Asistiréis?</label>
+    <select id="asistencia" required>
+      <option value="">Selecciona</option>
+      <option value="si">Sí</option>
+      <option value="no">No</option>
+    </select>
+
+    <div id="extraFields" style="display:none;">
+
+      <label>Total de personas que asistirán</label>
+      <input type="number" min="1" placeholder="Ej: 3">
+
+      <label>Número de menús infantiles</label>
+      <input type="number" min="0" placeholder="Ej: 1">
+
+      <label>¿Necesitaréis autobús?</label>
+      <select>
+        <option value="">Selecciona</option>
+        <option>Sí</option>
+        <option>No</option>
+      </select>
+
+      <label>Intolerancias o alergias</label>
+      <textarea placeholder="Ej: Gluten, lactosa, frutos secos..."></textarea>
+
+    </div>
+
+    <button type="submit">Enviar respuesta</button>
+  </form>
+
+  <div class="thanks" id="thanks">
+    <h2>¡Gracias! 💖</h2>
+    <p>Tu respuesta ha sido guardada.</p>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById("rsvpForm");
+  const asistencia = document.getElementById("asistencia");
+  const extraFields = document.getElementById("extraFields");
+  const thanks = document.getElementById("thanks");
+
+  asistencia.addEventListener("change", () => {
+    extraFields.style.display = asistencia.value === "si" ? "block" : "none";
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    form.style.display = "none";
+    thanks.style.display = "block";
+  });
+</script>
+
+</body>
+</html>
